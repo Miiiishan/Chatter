@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatter — Connect Beyond</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<div class="app">
+    <aside class="sidebar glass">
+        <div class="brand">
+            <h1>chatter<span>.</span></h1>
+            <small>CONNECT BEYOND</small>
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar purple" id="currentUserAvatar">?</div>
+            <div class="user-details">
+                <h3 id="currentUserName">Loading profile...</h3>
+                <small id="userStatus">● Available</small>
+            </div>
+            <button id="statusButton" class="icon-btn" title="Change status">⌄</button>
+        </div>
+
+<div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" type="text"
+           placeholder="Search people by name or email..."
+           autocomplete="off">
+</div>
+
+<div id="searchResults" class="search-results"></div>
+
+        <div class="section-heading">
+            <span>YOUR MESSAGES</span>
+            <button id="newChat" title="New conversation">+</button>
+        </div>
+
+        <div class="contacts" id="contacts">
+            <div class="empty-contacts" id="emptyContacts">
+                <p>No conversations yet.</p>
+                <small>Choose “+” to find someone and start chatting.</small>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <button id="themeButton">◐ <span>Appearance</span></button>
+            <button id="wallpaperButton">✧ <span>Chat wallpaper</span></button>
+            <button id="notesButton">✎ <span>Personal Space</span></button>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span> Your little corner of connection.
+        </div>
+    </aside>
+
+    <main class="chat-panel glass">
+        <header class="chat-header">
+            <div class="avatar blue" id="chatAvatar">?</div>
+            <div class="chat-user">
+                <h3 id="chatName">Select a conversation</h3>
+                <small id="chatPresence">Choose someone to start messaging</small>
+            </div>
+
+            <div class="header-actions">
+                <button id="moodButton" title="Change chat mood">✦ Mood</button>
+                <button id="findButton" title="Find a message">⌕</button>
+                <button id="moreButton" title="More options">•••</button>
+            </div>
+        </header>
+
+        <div class="chat-banner">
+            <span>✦</span>
+            <span id="moodLabel">A little space for good conversations</span>
+        </div>
+
+        <section class="messages" id="messages"></section>
+
+        <div class="typing-indicator" id="typingIndicator" hidden>
+            <span></span><span></span><span></span>
+            <small>Typing...</small>
+        </div>
+
+        <form class="message-form" id="messageForm">
+            <button type="button" id="emojiButton" title="Add emoji">😊</button>
+
+            <input id="messageInput" type="text"
+                   placeholder="Type something wonderful..."
+                   autocomplete="off">
+
+            <button type="button" id="attachButton" title="Attach file">＋</button>
+            <button type="submit" class="send-button" title="Send message">➤</button>
+        </form>
+
+        <!-- EMOJI PICKER -->
+        <div id="emojiPicker" class="emoji-picker hidden">
+            <div class="emoji-picker-header">
+                <span>Choose an emoji</span>
+                <button type="button" id="closeEmojiPicker">×</button>
+            </div>
+
+            <div class="emoji-grid">
+                <button type="button">😀</button>
+                <button type="button">😃</button>
+                <button type="button">😂</button>
+                <button type="button">🤣</button>
+                <button type="button">🥹</button>
+                <button type="button">😊</button>
+                <button type="button">😍</button>
+                <button type="button">🥰</button>
+                <button type="button">😘</button>
+                <button type="button">😎</button>
+                <button type="button">😭</button>
+                <button type="button">😡</button>
+                <button type="button">❤️</button>
+                <button type="button">💜</button>
+                <button type="button">💖</button>
+                <button type="button">💕</button>
+                <button type="button">💗</button>
+                <button type="button">💔</button>
+                <button type="button">🔥</button>
+                <button type="button">👍</button>
+                <button type="button">👏</button>
+                <button type="button">🙌</button>
+                <button type="button">🎉</button>
+                <button type="button">✨</button>
+                <button type="button">🌸</button>
+                <button type="button">🌷</button>
+                <button type="button">🐱</button>
+                <button type="button">🐻</button>
+                <button type="button">🍕</button>
+                <button type="button">🍓</button>
+                <button type="button">☕</button>
+                <button type="button">🌈</button>
+            </div>
+        </div>
+
+        <div class="composer-footer">
+            <span>ENTER TO SEND</span>
+            <span>MADE FOR YOUR MOMENTS ✦</span>
+        </div>
+    </main>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal glass">
+        <button id="modalClose" class="modal-close">×</button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/chat.js"></script>
+<script src="js/main.js"></script>
+
+<!-- EMOJI PICKER FUNCTION -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const emojiButton = document.getElementById("emojiButton");
+    const emojiPicker = document.getElementById("emojiPicker");
+    const messageInput = document.getElementById("messageInput");
+    const closeEmojiPicker = document.getElementById("closeEmojiPicker");
+
+    if (!emojiButton || !emojiPicker || !messageInput) return;
+
+    emojiButton.addEventListener("click", () => {
+        emojiPicker.classList.toggle("hidden");
+    });
+
+    closeEmojiPicker.addEventListener("click", () => {
+        emojiPicker.classList.add("hidden");
+    });
+
+    emojiPicker.querySelectorAll(".emoji-grid button").forEach(button => {
+        button.addEventListener("click", () => {
+            const emoji = button.textContent;
+            const start = messageInput.selectionStart;
+            const end = messageInput.selectionEnd;
+            const currentText = messageInput.value;
+
+            messageInput.value =
+                currentText.slice(0, start) +
+                emoji +
+                currentText.slice(end);
+
+            const cursor = start + emoji.length;
+
+            messageInput.focus();
+            messageInput.setSelectionRange(cursor, cursor);
+
+            emojiPicker.classList.add("hidden");
+        });
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            !emojiPicker.contains(event.target) &&
+            !emojiButton.contains(event.target)
+        ) {
+            emojiPicker.classList.add("hidden");
+        }
+    });
+});
+</script>
+
+<!-- LOAD THE ACCOUNT THAT ACTUALLY LOGGED IN -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    let loggedInUser = null;
+
+    try {
+        const savedUser =
+            localStorage.getItem("chatterUser") ||
+            sessionStorage.getItem("chatterUser");
+
+        loggedInUser = savedUser ? JSON.parse(savedUser) : null;
+    } catch (error) {
+        console.error("Could not read the logged-in Chatter profile:", error);
+    }
+
+    const nameElement = document.getElementById("currentUserName");
+    const avatarElement = document.getElementById("currentUserAvatar");
+    const statusElement = document.getElementById("userStatus");
+
+    if (!loggedInUser || !loggedInUser.fullName) {
+        nameElement.textContent = "Not logged in";
+        avatarElement.textContent = "?";
+        statusElement.textContent = "● Please log in";
+        return;
+    }
+
+    const fullName = loggedInUser.fullName.trim();
+
+    nameElement.textContent = fullName;
+    avatarElement.textContent = fullName.charAt(0).toUpperCase();
+    statusElement.textContent = "● " + (loggedInUser.status || "Available");
+
+    // Keep the profile name available to the chat scripts if needed.
+    window.chatterCurrentUser = loggedInUser;
+});
+</script>
+
+</body>
+</html>

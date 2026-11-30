@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatter | Welcome Back</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <div class="star-layer"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <main class="login-wrapper">
+
+        <section class="welcome-section">
+            <a href="index.html" class="brand">chatter<span>.</span></a>
+
+            <div class="welcome-content">
+                <div class="orbit">
+                    <div class="orbit-ring ring-one"></div>
+                    <div class="orbit-ring ring-two"></div>
+                    <div class="orbit-center">✦</div>
+                    <span class="orbit-star star-one">✧</span>
+                    <span class="orbit-star star-two">✦</span>
+                    <span class="orbit-star star-three">✧</span>
+                </div>
+
+                <p class="eyebrow">YOUR WORLD. YOUR PEOPLE.</p>
+                <h1>Every conversation<br>starts <span>somewhere.</span></h1>
+                <p class="welcome-description">
+                    A little space for your favorite people,
+                    meaningful conversations, and everything in between.
+                </p>
+
+                <div class="welcome-footer">
+                    <span class="footer-line"></span>
+                    <small>MAKE EVERY MESSAGE MATTER</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="login-card">
+
+                <div class="card-top">
+                    <div class="mini-icon">✦</div>
+                    <span>WELCOME BACK</span>
+                </div>
+
+                <h2>Good to see you.</h2>
+                <p class="subtitle">Sign in and pick up where you left off.</p>
+
+                <form id="loginForm">
+
+                    <label for="email">EMAIL ADDRESS</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉</span>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <label for="password">PASSWORD</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">♙</span>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" id="togglePassword"
+                                class="toggle-password">SHOW</button>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a href="#" id="forgotPassword">Forgot password?</a>
+                    </div>
+
+                    <div id="errorMessage" class="error-message" role="alert">
+                        <span>♡</span>
+                        <div>
+                            <strong>Oops! Login failed</strong>
+                            <p>wrong password ka baby 😭</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-button" id="loginButton">
+                        <span>Enter Chatter</span>
+                        <span class="button-arrow">↗</span>
+                    </button>
+
+                </form>
+
+                <div class="separator">
+                    <span></span>
+                    <small>NEW TO CHATTER?</small>
+                    <span></span>
+                </div>
+
+                <a href="register.html" class="register-link">
+                    Create your account <span>↗</span>
+                </a>
+
+                <p class="terms">
+                    By continuing, you agree to use Chatter responsibly.
+                </p>
+            </div>
+
+            <div class="bottom-note">
+                <span>✦</span> YOUR LITTLE CORNER OF CONNECTION
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

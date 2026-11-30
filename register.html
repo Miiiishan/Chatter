@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatter | Create Account</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+    <div class="star-layer"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <main class="login-wrapper">
+
+        <section class="welcome-section">
+            <a href="index.html" class="brand">chatter<span>.</span></a>
+
+            <div class="welcome-content">
+                <div class="orbit">
+                    <div class="orbit-ring ring-one"></div>
+                    <div class="orbit-ring ring-two"></div>
+                    <div class="orbit-center">♡</div>
+                    <span class="orbit-star star-one">✧</span>
+                    <span class="orbit-star star-two">✦</span>
+                    <span class="orbit-star star-three">✧</span>
+                </div>
+
+                <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
+                <h1>Your people.<br>Your <span>kind of space.</span></h1>
+
+                <p class="welcome-description">
+                    Create your Chatter account and make room
+                    for conversations worth remembering.
+                </p>
+
+                <div class="welcome-footer">
+                    <span class="footer-line"></span>
+                    <small>GOOD THINGS START WITH HELLO</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="login-card register-card">
+
+                <div class="card-top">
+                    <div class="mini-icon">✦</div>
+                    <span>JOIN THE CHATTER COMMUNITY</span>
+                </div>
+
+                <h2>Let's get you in.</h2>
+                <p class="subtitle">
+                    Create your account. Your space is waiting.
+                </p>
+
+                <form id="registerForm">
+
+                    <label for="fullName">YOUR NAME</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">♙</span>
+                        <input type="text" id="fullName"
+                            placeholder="Enter your name"
+                            maxlength="40" required>
+                    </div>
+
+                    <label for="registerEmail">EMAIL ADDRESS</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉</span>
+                        <input type="email" id="registerEmail"
+                            placeholder="Enter your email"
+                            autocomplete="email" required>
+                    </div>
+
+                    <label for="registerPassword">PASSWORD</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">♙</span>
+                        <input type="password" id="registerPassword"
+                            placeholder="Create a password"
+                            minlength="6" required>
+                        <button type="button" class="toggle-password"
+                            data-target="registerPassword">SHOW</button>
+                    </div>
+
+                    <div class="password-hint">
+                        Use at least 6 characters.
+                    </div>
+
+                    <label for="confirmPassword">CONFIRM PASSWORD</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">♙</span>
+                        <input type="password" id="confirmPassword"
+                            placeholder="Enter your password again"
+                            minlength="6" required>
+                        <button type="button" class="toggle-password"
+                            data-target="confirmPassword">SHOW</button>
+                    </div>
+
+                    <div id="registerError" class="error-message" role="alert">
+                        <span>♡</span>
+                        <div>
+                            <strong>Something went wrong</strong>
+                            <p></p>
+                        </div>
+                    </div>
+
+                    <div id="registerSuccess" class="success-message"
+                        role="status">
+                        <span>✦</span>
+                        <div>
+                            <strong>Account created!</strong>
+                            <p>Welcome to Chatter!</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-button"
+                        id="registerButton">
+                        <span>Create my account</span>
+                        <span class="button-arrow">↗</span>
+                    </button>
+
+                </form>
+
+                <div class="separator">
+                    <span></span>
+                    <small>ALREADY HAVE AN ACCOUNT?</small>
+                    <span></span>
+                </div>
+
+                <a href="login.html" class="register-link">
+                    Sign in instead <span>↗</span>
+                </a>
+
+                <p class="terms">
+                    Your Chatter journey starts here. ✦
+                </p>
+
+            </div>
+
+            <div class="bottom-note">
+                <span>✦</span> YOUR LITTLE CORNER OF CONNECTION
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/register.js"></script>
+</body>
+</html>

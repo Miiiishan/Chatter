@@ -1,0 +1,85 @@
+.register-card {
+    max-width: 470px;
+}
+
+.register-card .subtitle {
+    margin-bottom: 20px;
+}
+
+.register-card #registerForm > label {
+    margin-top: 15px;
+}
+
+.password-hint {
+    margin-top: 7px;
+    color: #9e8cac;
+    font-size: 9px;
+}
+
+.success-message {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid rgba(103,220,163,.3);
+    border-radius: 12px;
+    color: #8de5b5;
+    background: rgba(103,220,163,.09);
+}
+
+.success-message.show {
+    display: flex;
+    animation: cardAppear .3s ease;
+}
+
+.success-message > span {
+    font-size: 23px;
+}
+
+.success-message strong {
+    font-size: 11px;
+}
+
+.success-message p {
+    margin-top: 4px;
+    font-size: 10px;
+}
+
+.register-card .error-message {
+    margin-top: 15px;
+}
+
+@media(max-height: 850px) and (min-width: 651px) {
+    .register-card {
+        padding: 27px 35px;
+    }
+
+    .register-card .card-top {
+        margin-bottom: 16px;
+    }
+
+    .register-card h2 {
+        font-size: 24px;
+    }
+
+    .register-card .subtitle {
+        margin: 6px 0 13px;
+    }
+
+    .register-card #registerForm > label {
+        margin-top: 11px;
+    }
+
+    .register-card .input-wrap {
+        height: 46px;
+    }
+
+    .register-card .separator {
+        margin: 17px 0 13px;
+    }
+
+    .register-card .terms {
+        margin-top: 18px;
+    }
+}
