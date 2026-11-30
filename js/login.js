@@ -53,7 +53,7 @@ loginForm.addEventListener("submit", async event => {
     loginButton.querySelector("span").textContent = "Logging in...";
 
     try {
-        const response = await fetch("http://localhost:3000/api/login", {
+        const response = await fetch("https://chatter-su97.onrender.com/api/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

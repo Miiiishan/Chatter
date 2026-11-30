@@ -19,7 +19,7 @@ if (!currentUser || !currentUser.id) {
     window.location.href = "login.html";
 }
 
-const API = "http://localhost:3000/api";
+const API = "https://chatter-su97.onrender.com/api";
 
 const messages = document.getElementById("messages");
 const messageForm = document.getElementById("messageForm");
