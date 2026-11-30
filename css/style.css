@@ -1107,3 +1107,147 @@ body[data-theme="midnight"] .incoming-requests {
     background: rgba(100, 120, 190, 0.09);
     border-color: rgba(140, 158, 255, 0.2);
 }
+
+/* =====================================
+   INCOMING MESSAGE REQUESTS
+===================================== */
+
+.incoming-requests {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    margin: 16px 0;
+    background: rgba(38, 26, 59, 0.95);
+    border: 1px solid rgba(167, 121, 245, 0.3);
+    border-radius: 18px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.incoming-requests h4 {
+    color: #c9a9ff;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 16px;
+}
+
+.request-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+}
+
+.request-item strong {
+    flex: 1 1 100%;
+    color: #ffffff;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.request-item button {
+    flex: 1;
+    min-width: 90px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.request-item button:first-of-type {
+    color: white;
+    background: linear-gradient(135deg, #a779f5, #7545c5);
+}
+
+.request-item button:last-of-type {
+    color: #ded3ed;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.request-item button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.request-item button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   CHATTER TOAST NOTIFICATIONS
+===================================== */
+
+.chatter-toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+    width: max-content;
+    max-width: min(360px, calc(100vw - 40px));
+    box-sizing: border-box;
+    padding: 16px 22px;
+    border-radius: 14px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #302047, #21142f);
+    border: 1px solid rgba(167, 121, 245, 0.45);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: 0.25s ease;
+}
+
+.chatter-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.chatter-toast.error {
+    border-color: rgba(255, 100, 130, 0.5);
+    background: linear-gradient(135deg, #482033, #2c1728);
+}
+
+/* =====================================
+   LIGHT THEME SUPPORT
+===================================== */
+
+body.light-theme .incoming-requests {
+    background: #f1eaff;
+    border-color: #d8c3fa;
+}
+
+body.light-theme .incoming-requests h4 {
+    color: #7545c5;
+}
+
+body.light-theme .request-item {
+    background: #ffffff;
+    border-color: #e2d7f2;
+}
+
+body.light-theme .request-item strong {
+    color: #302047;
+}
+
+body.light-theme .request-item button:last-of-type {
+    color: #49365f;
+    background: #eee7f7;
+    border-color: #e0d4ef;
+}

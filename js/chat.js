@@ -74,6 +74,30 @@ async function api(url, options = {}) {
 }
 
 // =====================================
+// CHATTER NOTIFICATIONS
+// =====================================
+
+function showToast(message, type = "success") {
+    let toast = document.getElementById("chatterToast");
+
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "chatterToast";
+        toast.className = "chatter-toast";
+        document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.className = `chatter-toast ${type} show`;
+
+    clearTimeout(window.chatterToastTimer);
+
+    window.chatterToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3500);
+}
+
+// =====================================
 // CONTACT DISPLAY
 // =====================================
 
@@ -753,7 +777,6 @@ async function searchUsers(query) {
 // =====================================
 // ADD USER / SEND REQUEST
 // =====================================
-
 async function addUserToChats(user, button) {
     button.disabled = true;
     button.textContent = "Sending...";
@@ -777,13 +800,13 @@ async function addUserToChats(user, button) {
             await loadConversations();
             await switchConversation(user.fullName);
 
-            alert("Conversation opened!");
+            showToast("Conversation opened!");
 
         } else {
-            alert(
+            showToast(
                 data.status === "pending"
-                    ? "Your message request is pending. Wait for the other user to accept."
-                    : "Request sent successfully!"
+                    ? "Your message request is pending. Waiting for acceptance."
+                    : "Message request sent successfully!"
             );
 
             lastContactsSignature = "";
@@ -791,13 +814,12 @@ async function addUserToChats(user, button) {
         }
 
     } catch (error) {
-        alert(error.message);
+        showToast(error.message, "error");
 
         button.disabled = false;
         button.textContent = "Add";
     }
 }
-
 // =====================================
 // NEW CHAT BUTTON
 // =====================================
