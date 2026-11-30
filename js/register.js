@@ -76,7 +76,7 @@ registerForm.addEventListener("submit", async event => {
 
     try {
         const response = await fetch(
-            "http://localhost:3000/api/register",
+            "https://chatter-su97.onrender.com/api/register",
             {
                 method: "POST",
                 headers: {
