@@ -981,3 +981,129 @@ body[data-theme="midnight"] {
         padding: 20px !important;
     }
 }
+
+
+/* =============================================
+   CHATTER - FRIEND REQUEST DESIGN
+============================================= */
+
+.incoming-requests {
+    margin: 12px 0 15px;
+    padding: 14px;
+    background: rgba(167, 121, 245, 0.08);
+    border: 1px solid rgba(167, 121, 245, 0.20);
+    border-radius: 16px;
+    max-height: 230px;
+    overflow-y: auto;
+}
+
+.incoming-requests h4 {
+    color: #c9a8fa;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.request-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 11px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: 0.2s ease;
+}
+
+.request-item:last-child {
+    margin-bottom: 0;
+}
+
+.request-item:hover {
+    background: rgba(167, 121, 245, 0.12);
+    border-color: rgba(167, 121, 245, 0.3);
+}
+
+.request-item strong {
+    flex: 1 1 100%;
+    min-width: 0;
+    color: #f8f3ff;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.request-item button {
+    flex: 1;
+    padding: 7px 9px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: 0.2s ease;
+}
+
+.request-item button:first-of-type {
+    color: white;
+    background: linear-gradient(135deg, #a779f5, #7545c5);
+}
+
+.request-item button:first-of-type:hover {
+    background: linear-gradient(135deg, #bc96ff, #8958d9);
+    transform: translateY(-1px);
+}
+
+.request-item button:last-of-type {
+    color: #d7c5e9;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+.request-item button:last-of-type:hover {
+    background: rgba(220, 80, 110, 0.18);
+    border-color: rgba(220, 80, 110, 0.35);
+    color: #ffb7c6;
+}
+
+.request-item button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Friend requests scrollbar */
+.incoming-requests::-webkit-scrollbar {
+    width: 4px;
+}
+
+.incoming-requests::-webkit-scrollbar-thumb {
+    background: rgba(167, 121, 245, 0.4);
+    border-radius: 10px;
+}
+
+/* Light theme support */
+body[data-theme="light"] .incoming-requests {
+    background: rgba(130, 90, 180, 0.07);
+}
+
+body[data-theme="light"] .request-item strong {
+    color: #30243e;
+}
+
+body[data-theme="light"] .request-item {
+    background: rgba(100, 70, 140, 0.06);
+}
+
+body[data-theme="light"] .request-item button:last-of-type {
+    color: #59466e;
+}
+
+/* Midnight theme */
+body[data-theme="midnight"] .incoming-requests {
+    background: rgba(100, 120, 190, 0.09);
+    border-color: rgba(140, 158, 255, 0.2);
+}
