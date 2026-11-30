@@ -1,4 +1,3 @@
-
 // =====================================
 // CHATTER - FINAL CHAT.JS
 // =====================================
@@ -48,6 +47,7 @@ let isRefreshing = false;
 
 let lastContactsSignature = "";
 let lastRequestsSignature = "";
+let conversationLoadSequence = 0;
 let lastMessagesSignature = "";
 let lastMessagesConversationId = null;
 
@@ -58,6 +58,7 @@ let lastMessagesConversationId = null;
 async function api(url, options = {}) {
     const response = await fetch(API + url, {
         ...options,
+        cache: "no-store",
         headers: {
             "Content-Type": "application/json",
             ...options.headers
@@ -175,14 +176,22 @@ function renderContacts(force = false) {
 // LOAD CONVERSATIONS
 // =====================================
 
-async function loadConversations() {
+async function loadConversations(force = false) {
+    // Ignore older overlapping refresh responses. This prevents a slower
+    // request started before Accept from replacing the newest contact list.
+    const requestSequence = ++conversationLoadSequence;
+
     const data = await api(
         `/conversations/${currentUser.id}`
     );
 
-    conversations = data.conversations || [];
+    if (requestSequence !== conversationLoadSequence) return;
 
-    renderContacts();
+    conversations = Array.isArray(data.conversations)
+        ? data.conversations
+        : [];
+
+    renderContacts(force);
 
     if (activeConversationId) {
         const exists = conversations.find(
@@ -266,11 +275,31 @@ async function loadRequests() {
                     }
                 );
 
-                alert("Request accepted!");
-
                 lastRequestsSignature = "";
-                await loadConversations();
+                // Force a fresh contact-list request after the server confirms
+                // acceptance, then open the newly accepted conversation.
+                await loadConversations(true);
                 await loadRequests();
+
+                const acceptedConversation = conversations.find(
+                    item => Number(item.conversationId) ===
+                            Number(request.conversationId)
+                );
+
+                if (acceptedConversation) {
+                    await switchConversation(acceptedConversation.fullName);
+                    showToast(`${acceptedConversation.fullName} added to your conversations!`);
+                } else {
+                    // The request is accepted, but the API did not return it.
+                    // Refresh again so the UI does not leave a stale list.
+                    await loadConversations(true);
+                    showToast("Request accepted. Refreshing your conversations...");
+                    console.error("Accepted conversation missing from /conversations response:", {
+                        conversationId: request.conversationId,
+                        userId: currentUser.id,
+                        returnedConversations: conversations
+                    });
+                }
 
             } catch (error) {
                 alert(error.message);
@@ -527,7 +556,7 @@ function renderMessages(messageList, conversationId, force = false) {
                     });
 
                     lastMessagesSignature = "";
-                    await loadMessages(true);
+                                        await loadMessages(true);
 
                 } catch (error) {
                     alert(error.message);
@@ -807,7 +836,7 @@ async function addUserToChats(user, button) {
                 data.status === "pending"
                     ? "Your message request is pending. Waiting for acceptance."
                     : "Message request sent successfully!"
-            );
+                                );
 
             lastContactsSignature = "";
             await loadConversations();

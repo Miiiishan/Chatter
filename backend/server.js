@@ -1,4 +1,3 @@
-
 // =============================================
 // CHATTER - FINAL SERVER.JS
 // =============================================
@@ -298,7 +297,7 @@ app.get("/api/users/:id/profile", async (req, res) => {
         );
 
         if (users.length === 0) {
-            return sendError(res, "User not found.", 404);
+                        return sendError(res, "User not found.", 404);
         }
 
         res.json({
@@ -597,8 +596,7 @@ app.post("/api/conversations/direct", async (req, res) => {
         );
 
         const conversationId = result.insertId;
-
-        await query(
+                await query(
             `INSERT INTO conversation_members
              (conversation_id, user_id)
              VALUES (?, ?), (?, ?)`,
@@ -649,7 +647,6 @@ app.get("/api/conversations/:userId", async (req, res) => {
              WHERE mine.user_id = ?
              AND other.user_id != ?
              AND c.status = 'accepted'
-             AND c.conversation_type = 'direct'
              ORDER BY c.id DESC`,
             [userId, userId]
         );
@@ -899,7 +896,6 @@ app.get("/api/messages/:conversationId", async (req, res) => {
 // =============================================
 // SEND MESSAGE
 // =============================================
-
 app.post("/api/messages", async (req, res) => {
     try {
         const conversationId = Number(req.body.conversationId);
