@@ -2922,3 +2922,35 @@ body[data-theme="midnight"] .chatter-toast {
         grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 }
+/* FIX: Make Chatter fill the entire mobile screen */
+
+@media screen and (max-width: 700px) {
+    html,
+    body {
+        height: 100% !important;
+        min-height: 100% !important;
+        max-height: none !important;
+        overflow: hidden !important;
+    }
+
+    body {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+    }
+
+    .app {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-height: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .sidebar,
+    .chat-panel {
+        height: 100% !important;
+        max-height: none !important;
+        min-height: 0 !important;
+    }
+}
