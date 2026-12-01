@@ -29,6 +29,7 @@ const searchResults = document.getElementById("searchResults");
 
 let activeContact = null;
 let activeConversationId = null;
+document.body.classList.remove("chat-open");
 let conversations = [];
 
 let pinnedChats = JSON.parse(
@@ -501,6 +502,8 @@ async function switchConversation(name) {
 
     activeContact = contact.fullName;
     activeConversationId = contact.conversationId;
+    // Open the full-screen conversation view on mobile.
+document.body.classList.add("chat-open");
 
     clearTimeout(typingTimer);
 
@@ -1149,6 +1152,18 @@ async function refreshChatter() {
     } finally {
         isRefreshing = false;
     }
+}
+
+// =====================================
+// MOBILE BACK BUTTON
+// =====================================
+
+const mobileBackButton = document.getElementById("mobileBackButton");
+
+if (mobileBackButton) {
+    mobileBackButton.addEventListener("click", () => {
+        document.body.classList.remove("chat-open");
+    });
 }
 
 // =====================================

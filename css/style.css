@@ -2610,3 +2610,315 @@ body[data-theme="midnight"] .chatter-toast {
     background: #151a33 !important;
     color: #eef0ff !important;
 }
+
+/* =========================================
+   CHATTER - MOBILE MASTER/DETAIL LAYOUT
+   Desktop design remains unchanged.
+========================================= */
+
+.mobile-back-button {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    body {
+        height: 100dvh;
+        min-height: 100dvh;
+    }
+
+    .app {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        gap: 0;
+        overflow: hidden;
+    }
+
+    /* CONTACT LIST SCREEN */
+
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        flex: 1;
+        padding:
+            max(20px, env(safe-area-inset-top))
+            17px
+            max(14px, env(safe-area-inset-bottom));
+        border-radius: 0;
+        overflow: hidden;
+    }
+
+    .brand {
+        flex-shrink: 0;
+        margin-bottom: 18px;
+    }
+
+    .user-profile {
+        flex-shrink: 0;
+        margin-bottom: 17px;
+    }
+
+    .search-box {
+        flex-shrink: 0;
+        width: 100%;
+    }
+
+    .search-results {
+        max-height: 190px;
+        overflow-y: auto;
+    }
+
+    .section-heading {
+        flex-shrink: 0;
+        margin-top: 20px;
+    }
+
+    .contacts {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .contact {
+        min-height: 68px;
+    }
+
+    .sidebar-menu,
+    .sidebar-footer {
+        flex-shrink: 0;
+    }
+
+    /* HIDE CHAT UNTIL A CONTACT IS SELECTED */
+
+    .chat-panel {
+        display: none;
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        flex: 1;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+        overflow: hidden;
+    }
+
+    /* FULL-SCREEN CHAT */
+
+    body.chat-open .sidebar {
+        display: none;
+    }
+
+    body.chat-open .chat-panel {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* CHAT HEADER */
+
+    .chat-header {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        min-height: 72px;
+        padding:
+            max(12px, env(safe-area-inset-top))
+            13px
+            12px;
+        gap: 10px;
+    }
+
+    .mobile-back-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 12px;
+        background: rgba(145, 110, 200, 0.13);
+        color: inherit;
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    .chat-header .avatar {
+        flex-shrink: 0;
+    }
+
+    .chat-user {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .chat-user h3 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .chat-user small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .header-actions {
+        display: flex;
+        flex-shrink: 0;
+        gap: 5px;
+    }
+
+    .header-actions button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    /* CHAT CONTENT */
+
+    .chat-banner {
+        flex-shrink: 0;
+        padding: 10px 14px;
+        text-align: center;
+        font-size: 11px;
+    }
+
+    .messages {
+        flex: 1;
+        min-height: 0;
+        padding: 16px 13px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .message {
+        max-width: 85%;
+        overflow-wrap: anywhere;
+    }
+
+    .typing-indicator {
+        flex-shrink: 0;
+        padding: 8px 14px;
+    }
+
+    /* MESSAGE COMPOSER */
+
+    .message-form {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        gap: 7px;
+        padding: 10px 12px;
+        padding-bottom:
+            max(10px, env(safe-area-inset-bottom));
+    }
+
+    .message-form input {
+        flex: 1;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .message-form button {
+        flex-shrink: 0;
+    }
+
+    .composer-footer {
+        display: none;
+    }
+
+    /* EMOJI PICKER */
+
+    .emoji-picker {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 80px;
+        width: auto;
+        max-width: none;
+        max-height: 45dvh;
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+    .emoji-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    /* REQUESTS AND SEARCH */
+
+    .requests-control {
+        flex-shrink: 0;
+    }
+
+    .incoming-requests {
+        max-height: 35dvh;
+        overflow-y: auto;
+    }
+
+    /* MODALS */
+
+    .modal-backdrop {
+        padding: 12px;
+    }
+
+    .modal {
+        width: 100%;
+        max-width: 440px;
+        max-height: 88dvh;
+        overflow-y: auto;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    .chat-header {
+        gap: 7px;
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .header-actions {
+        gap: 2px;
+    }
+
+    .header-actions button {
+        padding: 6px;
+    }
+
+    .chat-user h3 {
+        font-size: 14px;
+    }
+
+    .chat-user small {
+        font-size: 10px;
+    }
+
+    .emoji-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
