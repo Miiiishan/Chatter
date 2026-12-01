@@ -50,6 +50,9 @@ let lastRequestsSignature = "";
 let conversationLoadSequence = 0;
 let lastMessagesSignature = "";
 let lastMessagesConversationId = null;
+// Track unread messages to detect newly received messages
+let previousUnreadCounts = new Map();
+let unreadTrackingInitialized = false;
 
 // =====================================
 // API HELPER
@@ -206,9 +209,8 @@ function renderContacts(force = false) {
 // LOAD CONVERSATIONS
 // =====================================
 
+
 async function loadConversations(force = false) {
-    // Ignore older overlapping refresh responses. This prevents a slower
-    // request started before Accept from replacing the newest contact list.
     const requestSequence = ++conversationLoadSequence;
 
     const data = await api(
@@ -217,9 +219,50 @@ async function loadConversations(force = false) {
 
     if (requestSequence !== conversationLoadSequence) return;
 
-    conversations = Array.isArray(data.conversations)
+    const updatedConversations = Array.isArray(data.conversations)
         ? data.conversations
         : [];
+
+    // Detect newly received unread messages.
+    updatedConversations.forEach(contact => {
+        const conversationId = Number(contact.conversationId);
+        const unreadCount = Number(contact.unreadCount || 0);
+
+        const previousCount = previousUnreadCounts.get(conversationId);
+
+        // Do not show popups during the initial page load.
+        if (
+            unreadTrackingInitialized &&
+            previousCount !== undefined &&
+            unreadCount > previousCount &&
+            conversationId !== Number(activeConversationId)
+        ) {
+            const newMessages = unreadCount - previousCount;
+
+            showToast(
+                `${contact.fullName} sent you ${newMessages === 1
+                    ? "a new message"
+                    : `${newMessages} new messages`}!`
+            );
+        }
+
+        previousUnreadCounts.set(conversationId, unreadCount);
+    });
+
+    // Remove conversations that no longer exist.
+    const existingIds = new Set(
+        updatedConversations.map(c => Number(c.conversationId))
+    );
+
+    for (const id of previousUnreadCounts.keys()) {
+        if (!existingIds.has(id)) {
+            previousUnreadCounts.delete(id);
+        }
+    }
+
+    unreadTrackingInitialized = true;
+
+    conversations = updatedConversations;
 
     renderContacts(force);
 

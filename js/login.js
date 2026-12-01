@@ -25,14 +25,27 @@ function clearError() {
     input.addEventListener("input", clearError);
 });
 
-// Show or hide password
+// SHOW OR HIDE PASSWORD
 document.querySelectorAll(".toggle-password").forEach(button => {
     button.addEventListener("click", () => {
-        const target = document.getElementById(button.dataset.target);
-        const hidden = target.type === "password";
 
-        target.type = hidden ? "text" : "password";
-        button.textContent = hidden ? "HIDE" : "SHOW";
+        const target = document.getElementById(button.dataset.target);
+
+        if (!target) return;
+
+        const isHidden = target.type === "password";
+
+        target.type = isHidden ? "text" : "password";
+
+        button.textContent = isHidden ? "HIDE" : "SHOW";
+
+        button.setAttribute("aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+
+        button.setAttribute("aria-pressed", String(isHidden));
+
+        target.focus();
     });
 });
 
