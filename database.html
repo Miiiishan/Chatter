@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatter | Database Documentation</title>
+
+<style>
+:root {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --text: #202438;
+    --muted: #73798c;
+    --primary: #7057d9;
+    --primary-light: #eeeaff;
+    --border: #e8e9f0;
+    --code: #202033;
+    --green: #16865c;
+    --orange: #b87519;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+}
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--text);
+}
+
+header a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+header a:hover {
+    color: var(--primary);
+}
+
+.container {
+    max-width: 1150px;
+    width: 90%;
+    margin: auto;
+}
+
+.hero {
+    margin: 42px auto 30px;
+    background: linear-gradient(125deg, #30245e, #7057d9);
+    color: white;
+    padding: 55px;
+    border-radius: 20px;
+}
+
+.hero .tag {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.14);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    color: #e8e3ff;
+    font-size: 15px;
+}
+
+.hero .database-name {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #e8e3ff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    color: var(--primary);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: sticky;
+    top: 85px;
+}
+
+.sidebar h3 {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 13px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 9px 11px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.sidebar a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.content {
+    min-width: 0;
+}
+
+section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 23px;
+    scroll-margin-top: 90px;
+}
+
+section h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+section h3 {
+    font-size: 16px;
+    margin: 22px 0 10px;
+}
+
+section p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 550px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f7f6fc;
+    color: #51468c;
+    font-weight: 700;
+}
+
+td {
+    color: #555b6d;
+}
+
+code {
+    font-family: Consolas, monospace;
+    background: #f0eff7;
+    color: #6049bc;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+pre {
+    background: var(--code);
+    color: #e9e6ff;
+    border-radius: 10px;
+    padding: 19px;
+    overflow-x: auto;
+    margin: 13px 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+.pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pk {
+    background: #eeeaff;
+    color: #7057d9;
+}
+
+.fk {
+    background: #e7f5ee;
+    color: #16865c;
+}
+
+.note {
+    padding: 15px 17px;
+    border-left: 4px solid var(--primary);
+    background: #f6f4ff;
+    color: #56516e;
+    border-radius: 7px;
+    font-size: 13px;
+    margin: 16px 0;
+}
+
+.warning {
+    border-left-color: var(--orange);
+    background: #fff8ed;
+    color: #795b32;
+}
+
+.relationship {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.relationship strong {
+    color: var(--primary);
+}
+
+.relationship p {
+    margin: 4px 0 0;
+}
+
+.table-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 16px 0;
+}
+
+.table-card h3 {
+    margin-top: 0;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 35px 10px;
+}
+
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 32px 24px;
+    }
+
+    section {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">chatter<span>.</span></div>
+    <a href="index.html">← Back to Chatter</a>
+</header>
+
+<div class="container">
+
+    <div class="hero">
+        <span class="tag">PROJECT DOCUMENTATION</span>
+        <h1>Database Documentation</h1>
+        <p>
+            An overview of the database structure, tables, relationships,
+            constraints, and data organization behind Chatter, a web-based
+            messaging application.
+        </p>
+        <div class="database-name">
+            DATABASE NAME: <strong>chatter_db</strong>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong>5</strong>
+            <span>Database tables</span>
+        </div>
+        <div class="stat">
+            <strong>2</strong>
+            <span>Registered users</span>
+        </div>
+        <div class="stat">
+            <strong>1</strong>
+            <span>Conversation record</span>
+        </div>
+        <div class="stat">
+            <strong>5</strong>
+            <span>Message records</span>
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>Documentation</h3>
+            <nav>
+                <a href="#overview">Overview</a>
+                <a href="#tables">Table Summary</a>
+                <a href="#users">Users</a>
+                <a href="#conversations">Conversations</a>
+                <a href="#members">Conversation Members</a>
+                <a href="#participants">Participants</a>
+                <a href="#messages">Messages</a>
+                <a href="#relationships">Relationships</a>
+                <a href="#normalization">Normalization</a>
+                <a href="#sql">SQL Commands</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+
+            <section id="overview">
+                <h2>01. Database Overview</h2>
+                <p>
+                    Chatter uses a MySQL relational database named
+                    <code>chatter_db</code>. It stores the information needed
+                    for user accounts, conversations, conversation membership,
+                    and messages.
+                </p>
+                <p>
+                    The database uses related tables and keys to organize
+                    information and maintain connections between records.
+                </p>
+
+                <h3>Database Information</h3>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Property</th><th>Description</th></tr>
+                        <tr><td>Database Name</td><td>chatter_db</td></tr>
+                        <tr><td>Database Management System</td><td>MySQL</td></tr>
+                        <tr><td>Storage Engine</td><td>InnoDB</td></tr>
+                        <tr><td>Character Set</td><td>utf8mb4</td></tr>
+                        <tr><td>Application</td><td>Chatter Messaging System</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="tables">
+                <h2>02. Database Table Summary</h2>
+                <p>
+                    The current database contains five tables. Each table
+                    serves a particular purpose in storing application data.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Table Name</th>
+                            <th>Purpose</th>
+                            <th>Records</th>
+                        </tr>
+                        <tr><td>users</td><td>Stores user account information</td><td>2</td></tr>
+                        <tr><td>conversations</td><td>Stores conversation details</td><td>1</td></tr>
+                        <tr><td>conversation_members</td><td>Connects users to conversations</td><td>2</td></tr>
+                        <tr><td>conversation_participants</td><td>Stores participant relationships</td><td>0</td></tr>
+                        <tr><td>messages</td><td>Stores messages sent by users</td><td>5</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="users">
+                <h2>03. Users Table</h2>
+                <p>
+                    The <code>users</code> table stores the registered
+                    accounts in Chatter. It contains the user's name,
+                    email, password hash, status, and profile information.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Column</th><th>Data Type</th><th>Key / Description</th></tr>
+                        <tr><td>id</td><td>INT</td><td><span class="pill pk">PRIMARY KEY</span> Auto increment</td></tr>
+                        <tr><td>full_name</td><td>VARCHAR(100)</td><td>User's full name</td></tr>
+                        <tr><td>email</td><td>VARCHAR(150)</td><td>Unique email address</td></tr>
+                        <tr><td>password_hash</td><td>VARCHAR(255)</td><td>Hashed password</td></tr>
+                        <tr><td>status</td><td>VARCHAR(30)</td><td>Default: Available</td></tr>
+                        <tr><td>created_at</td><td>TIMESTAMP</td><td>Account creation date</td></tr>
+                        <tr><td>bio</td><td>VARCHAR(500)</td><td>Optional user biography</td></tr>
+                        <tr><td>profile_picture</td><td>VARCHAR(1000)</td><td>Optional profile picture path or URL</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="conversations">
+                <h2>04. Conversations Table</h2>
+                <p>
+                    The <code>conversations</code> table stores information
+                    about messaging conversations. It identifies whether
+                    a conversation is direct or group-based and stores
+                    its status and creation date.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Column</th><th>Data Type</th><th>Key / Description</th></tr>
+                        <tr><td>id</td><td>INT</td><td><span class="pill pk">PRIMARY KEY</span> Auto increment</td></tr>
+                        <tr><td>conversation_type</td><td>ENUM</td><td>direct or group</td></tr>
+                        <tr><td>created_at</td><td>TIMESTAMP</td><td>Conversation creation date</td></tr>
+                        <tr><td>status</td><td>ENUM</td><td>pending or accepted</td></tr>
+                        <tr><td>requested_by</td><td>INT</td><td>Stores the requesting user's ID</td></tr>
+                    </table>
+                </div>
+
+                <div class="note">
+                    The <code>requested_by</code> column has no declared
+                    foreign key constraint in the current table definition.
+                </div>
+            </section>
+
+            <section id="members">
+                <h2>05. Conversation Members Table</h2>
+                <p>
+                    The <code>conversation_members</code> table connects
+                    users to their conversations. It allows the application
+                    to identify which users belong to a particular
+                    conversation.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Column</th><th>Data Type</th><th>Key / Description</th></tr>
+                        <tr><td>id</td><td>INT</td><td><span class="pill pk">PRIMARY KEY</span></td></tr>
+                        <tr><td>conversation_id</td><td>INT</td><td><span class="pill fk">FOREIGN KEY</span> References conversations.id</td></tr>
+                        <tr><td>user_id</td><td>INT</td><td><span class="pill fk">FOREIGN KEY</span> References users.id</td></tr>
+                        <tr><td>joined_at</td><td>TIMESTAMP</td><td>Date the user joined</td></tr>
+                    </table>
+                </div>
+
+                <p>
+                    A unique constraint on
+                    <code>(conversation_id, user_id)</code> prevents
+                    the same user from being added more than once
+                    to the same conversation.
+                </p>
+            </section>
+
+            <section id="participants">
+                <h2>06. Conversation Participants Table</h2>
+                <p>
+                    The <code>conversation_participants</code> table
+                    contains columns similar to the
+                    <code>conversation_members</code> table. It also stores
+                    conversation IDs, user IDs, and joining dates.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Column</th><th>Data Type</th><th>Key / Description</th></tr>
+                        <tr><td>id</td><td>INT</td><td><span class="pill pk">PRIMARY KEY</span></td></tr>
+                        <tr><td>conversation_id</td><td>INT</td><td><span class="pill fk">FOREIGN KEY</span> References conversations.id</td></tr>
+                        <tr><td>user_id</td><td>INT</td><td><span class="pill fk">FOREIGN KEY</span> References users.id</td></tr>
+                        <tr><td>joined_at</td><td>TIMESTAMP</td><td>Date the user joined</td></tr>
+                    </table>
+                </div>
+
+                <div class="note warning">
+                    This table currently contains zero records. The
+                    application's current server code uses
+                    <code>conversation_members</code> for membership
+                    operations. This table is documented because it
+                    exists in the database, but it is not currently
+                    the active membership table.
+                </div>
+            </section>
+
+            <section id="messages">
+                <h2>07. Messages Table</h2>
+                <p>
+                    The <code>messages</code> table stores the messages
+                    exchanged between users. Each message is associated
+                    with a conversation and its sender.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Column</th><th>Data Type</th><th>Key / Description</th></tr>
+                        <tr><td>id</td><td>INT</td><td><span class="pill pk">PRIMARY KEY</span></td></tr>
+                        <tr><td>conversation_id</td><td>INT</td><td><span class="pill fk">FOREIGN KEY</span> References conversations.id</td></tr>
+                        <tr><td>sender_id</td><td>INT</td><td><span class="pill fk">FOREIGN KEY</span> References users.id</td></tr>
+                        <tr><td>content</td><td>TEXT</td><td>Message content</td></tr>
+                        <tr><td>created_at</td><td>TIMESTAMP</td><td>Message creation date</td></tr>
+                        <tr><td>read_at</td><td>DATETIME</td><td>Message read date</td></tr>
+                        <tr><td>edited_at</td><td>DATETIME</td><td>Message edit date</td></tr>
+                        <tr><td>deleted_at</td><td>DATETIME</td><td>Message deletion date</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="relationships">
+                <h2>08. Database Relationships</h2>
+                <p>
+                    The database uses primary and foreign keys to establish
+                    relationships between its tables.
+                </p>
+
+                <div class="relationship">
+                    <strong>Users → Conversation Members</strong>
+                    <p>One user can have multiple conversation membership records.</p>
+                </div>
+
+                <div class="relationship">
+                    <strong>Conversations → Conversation Members</strong>
+                    <p>One conversation can contain multiple members.</p>
+                </div>
+
+                <div class="relationship">
+                    <strong>Conversations → Messages</strong>
+                    <p>One conversation can contain multiple messages.</p>
+                </div>
+
+                <div class="relationship">
+                    <strong>Users → Messages</strong>
+                    <p>One user can send multiple messages.</p>
+                </div>
+
+                <h3>Relationship Structure</h3>
+                <pre><code>
+USERS
+  |
+  |---- CONVERSATION_MEMBERS
+  |               |
+  |               |
+  |          CONVERSATIONS
+  |               |
+  |               |
+  |------------ MESSAGES
+
+USERS -------- MESSAGES
+                </code></pre>
+
+                <p>
+                    The membership table connects users and conversations.
+                    This supports a many-to-many relationship between users
+                    and conversations.
+                </p>
+            </section>
+
+            <section id="normalization">
+                <h2>09. Database Normalization</h2>
+                <p>
+                    Database normalization organizes information into related tables
+                    to reduce unnecessary duplication and improve data consistency.
+                    The following examples demonstrate how Chatter's data can be
+                    organized through First Normal Form (1NF), Second Normal Form
+                    (2NF), and Third Normal Form (3NF).
+                </p>
+
+                <h3>First Normal Form (1NF)</h3>
+                <p>
+                    A table is in 1NF when each field contains one value only,
+                    each row represents one record, and there are no repeating
+                    groups. The example below shows individual message and sender
+                    values. Conversation and user details may still be repeated.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Message ID</th>
+                            <th>Conversation ID</th>
+                            <th>Conversation Type</th>
+                            <th>Sender ID</th>
+                            <th>Sender Name</th>
+                            <th>Message Content</th>
+                        </tr>
+                        <tr><td>101</td><td>1</td><td>Direct</td><td>1</td><td>User A</td><td>Hello!</td></tr>
+                        <tr><td>102</td><td>1</td><td>Direct</td><td>2</td><td>User B</td><td>Hi there!</td></tr>
+                        <tr><td>103</td><td>1</td><td>Direct</td><td>1</td><td>User A</td><td>How are you?</td></tr>
+                    </table>
+                </div>
+
+                <div class="note">
+                    Each cell contains a single value. However, conversation
+                    details and sender names are repeated when multiple messages
+                    belong to the same conversation or user. The sample data is
+                    for illustrating normalization and is not a copy of live records.
+                </div>
+
+                <h3>Second Normal Form (2NF)</h3>
+                <p>
+                    A table is in 2NF when it is already in 1NF and every
+                    non-key attribute depends on the whole primary key.
+                    Information is separated into tables so that user details,
+                    conversation details, and message details are stored in
+                    their appropriate places.
+                </p>
+
+                <div class="table-card">
+                    <h3>Users Table (2NF)</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>user_id (PK)</th><th>full_name</th><th>email</th></tr>
+                            <tr><td>1</td><td>User A</td><td>usera@example.com</td></tr>
+                            <tr><td>2</td><td>User B</td><td>userb@example.com</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <h3>Conversations Table (2NF)</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>conversation_id (PK)</th><th>conversation_type</th><th>requested_by</th><th>requester_name</th><th>status</th></tr>
+                            <tr><td>1</td><td>Direct</td><td>1</td><td>User A</td><td>Accepted</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <h3>Conversation Members Table (2NF)</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>conversation_id (PK, FK)</th><th>user_id (PK, FK)</th><th>joined_at</th></tr>
+                            <tr><td>1</td><td>1</td><td>2026-12-01</td></tr>
+                            <tr><td>1</td><td>2</td><td>2026-12-01</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <h3>Messages Table (2NF)</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>message_id (PK)</th><th>conversation_id (FK)</th><th>sender_id (FK)</th><th>sender_name</th><th>content</th></tr>
+                            <tr><td>101</td><td>1</td><td>1</td><td>User A</td><td>Hello!</td></tr>
+                            <tr><td>102</td><td>1</td><td>2</td><td>User B</td><td>Hi there!</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="note warning">
+                    These are teaching examples of an intermediate 2NF layout.
+                    The requester_name and sender_name columns are intentionally
+                    shown here to demonstrate information that should be removed
+                    in the next normalization stage.
+                </div>
+
+                <h3>Third Normal Form (3NF)</h3>
+                <p>
+                    A table is in 3NF when it is already in 2NF and non-key
+                    attributes depend only on the primary key, not on another
+                    non-key attribute. User names and other account details are
+                    kept in the Users table. Other tables store the user ID and
+                    use it to refer to the corresponding user.
+                </p>
+
+                <div class="table-card">
+                    <h3>1. Users Table</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>Column</th><th>Key</th><th>Description</th></tr>
+                            <tr><td>id</td><td>PK</td><td>Unique user identifier</td></tr>
+                            <tr><td>full_name</td><td>-</td><td>User's full name</td></tr>
+                            <tr><td>email</td><td>UNIQUE</td><td>User's email address</td></tr>
+                            <tr><td>password_hash</td><td>-</td><td>Hashed password</td></tr>
+                            <tr><td>status</td><td>-</td><td>User availability</td></tr>
+                            <tr><td>created_at</td><td>-</td><td>Account creation date</td></tr>
+                            <tr><td>bio</td><td>-</td><td>User biography</td></tr>
+                            <tr><td>profile_picture</td><td>-</td><td>Profile picture path or URL</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <h3>2. Conversations Table</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>Column</th><th>Key</th><th>Description</th></tr>
+                            <tr><td>id</td><td>PK</td><td>Unique conversation identifier</td></tr>
+                            <tr><td>conversation_type</td><td>-</td><td>Direct or group conversation</td></tr>
+                            <tr><td>created_at</td><td>-</td><td>Conversation creation date</td></tr>
+                            <tr><td>status</td><td>-</td><td>Conversation request status</td></tr>
+                            <tr><td>requested_by</td><td>Logical reference*</td><td>Identifier of the requesting user</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <h3>3. Conversation Members Table</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>Column</th><th>Key</th><th>Description</th></tr>
+                            <tr><td>id</td><td>PK</td><td>Unique membership identifier</td></tr>
+                            <tr><td>conversation_id</td><td>FK</td><td>References conversations.id</td></tr>
+                            <tr><td>user_id</td><td>FK</td><td>References users.id</td></tr>
+                            <tr><td>joined_at</td><td>-</td><td>Date the user joined</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <h3>4. Messages Table</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>Column</th><th>Key</th><th>Description</th></tr>
+                            <tr><td>id</td><td>PK</td><td>Unique message identifier</td></tr>
+                            <tr><td>conversation_id</td><td>FK</td><td>References conversations.id</td></tr>
+                            <tr><td>sender_id</td><td>FK</td><td>References users.id</td></tr>
+                            <tr><td>content</td><td>-</td><td>Message content</td></tr>
+                            <tr><td>created_at</td><td>-</td><td>Message sending date</td></tr>
+                            <tr><td>read_at</td><td>-</td><td>Message reading date</td></tr>
+                            <tr><td>edited_at</td><td>-</td><td>Message editing date</td></tr>
+                            <tr><td>deleted_at</td><td>-</td><td>Message deletion date</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="note">
+                    The 3NF layout above matches the active table structure
+                    described in this documentation. The database also contains
+                    a conversation_participants table, but it is currently unused
+                    and duplicates the purpose of conversation_members.
+                    <br><br>
+                    *In the documented database definition, requested_by does
+                    not have a declared foreign key constraint. It is intended
+                    to identify a record in users.id.
+                </div>
+
+                <h3>Normalization Summary</h3>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Normal Form</th><th>Requirement</th><th>Result</th></tr>
+                        <tr><td>1NF</td><td>Atomic values and no repeating groups</td><td>Each field contains one value per record.</td></tr>
+                        <tr><td>2NF</td><td>1NF and no partial dependencies</td><td>Attributes are organized around their complete keys.</td></tr>
+                        <tr><td>3NF</td><td>2NF and no transitive dependencies</td><td>Non-key attributes depend on their table's primary key.</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="sql">
+                <h2>10. SQL Commands Used</h2>
+                <p>
+                    The following SQL commands can be used to inspect
+                    the Chatter database and its records.
+                </p>
+
+                <h3>Select the Database</h3>
+                <pre><code>USE chatter_db;</code></pre>
+
+                <h3>Display All Tables</h3>
+                <pre><code>SHOW TABLES;</code></pre>
+
+                <h3>Display a Table Structure</h3>
+                <pre><code>DESCRIBE users;
+DESCRIBE conversations;
+DESCRIBE conversation_members;
+DESCRIBE conversation_participants;
+DESCRIBE messages;</code></pre>
+
+                <h3>Count Records in All Tables</h3>
+                <pre><code>SELECT 'users' AS table_name, COUNT(*) AS total FROM users
+UNION ALL
+SELECT 'conversations', COUNT(*) FROM conversations
+UNION ALL
+SELECT 'conversation_members', COUNT(*) FROM conversation_members
+UNION ALL
+SELECT 'conversation_participants', COUNT(*) FROM conversation_participants
+UNION ALL
+SELECT 'messages', COUNT(*) FROM messages;</code></pre>
+
+                <h3>View Registered Users</h3>
+                <pre><code>SELECT id, full_name, email, status, created_at
+FROM users;</code></pre>
+
+                <h3>View Messages</h3>
+                <pre><code>SELECT *
+FROM messages
+ORDER BY created_at DESC;</code></pre>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<footer>
+    <strong>Chatter Database Documentation</strong>
+    <p>Database Management System Project</p>
+    <p>© 2026 Chatter. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
