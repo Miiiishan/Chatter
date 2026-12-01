@@ -638,6 +638,7 @@ const conversations = await query(
         c.id AS conversationId,
         u.id AS userId,
         u.full_name AS fullName,
+        u.profile_picture AS profilePicture,
         (
             SELECT COUNT(*)
             FROM messages m

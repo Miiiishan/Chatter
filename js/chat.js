@@ -78,6 +78,41 @@ async function api(url, options = {}) {
     return data;
 }
 
+
+// =====================================
+// PROFILE PICTURE HELPERS
+// =====================================
+
+function getProfilePictureUrl(path) {
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) return path;
+    const apiOrigin = API.replace(/\/api\/?$/, "");
+    return new URL(path, apiOrigin + "/").href;
+}
+
+function setAvatarElement(element, user, fallbackClass = "") {
+    if (!element || !user) return;
+
+    const picture = user.profilePicture || user.profile_picture;
+    const name = user.fullName || user.full_name || "U";
+    const initial = name.trim().charAt(0).toUpperCase() || "U";
+
+    element.className = element.className || fallbackClass;
+
+    if (picture) {
+        const image = document.createElement("img");
+        image.src = getProfilePictureUrl(picture);
+        image.alt = `${name}'s profile picture`;
+        image.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;";
+        image.onerror = () => {
+            element.replaceChildren(document.createTextNode(initial));
+        };
+        element.replaceChildren(image);
+    } else {
+        element.replaceChildren(document.createTextNode(initial));
+    }
+}
+
 // =====================================
 // CHATTER NOTIFICATIONS
 // =====================================
@@ -152,8 +187,7 @@ function renderContacts(force = false) {
 
         const avatar = document.createElement("div");
         avatar.className = "avatar purple";
-        avatar.textContent =
-            contactData.fullName.charAt(0).toUpperCase();
+        setAvatarElement(avatar, contactData, "avatar purple");
 
         const info = document.createElement("div");
         info.className = "contact-info";
@@ -467,7 +501,8 @@ function showEmptyChat() {
     document.getElementById("chatName").textContent =
         "Select a conversation";
 
-    document.getElementById("chatAvatar").textContent = "?";
+    const emptyAvatar = document.getElementById("chatAvatar");
+    emptyAvatar.replaceChildren(document.createTextNode("?"));
 
     document.getElementById("chatPresence").textContent =
         "Choose someone to start messaging";
@@ -513,8 +548,11 @@ document.body.classList.add("chat-open");
     document.getElementById("chatName").textContent =
         contact.fullName;
 
-    document.getElementById("chatAvatar").textContent =
-        contact.fullName.charAt(0).toUpperCase();
+    setAvatarElement(
+        document.getElementById("chatAvatar"),
+        contact,
+        "avatar blue"
+    );
 
     document.getElementById("chatPresence").textContent =
         "Conversation";
@@ -1198,3 +1236,12 @@ async function initializeChatter() {
 }
 
 initializeChatter();
+
+window.addEventListener("chatter:profile-updated", () => {
+    // Refresh local user data used by the chat UI.
+    const saved = sessionStorage.getItem("chatterUser") ||
+                  localStorage.getItem("chatterUser");
+    if (saved) {
+        try { window.chatterCurrentUser = JSON.parse(saved); } catch {}
+    }
+});
