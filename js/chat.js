@@ -156,6 +156,36 @@ function renderContacts(force = false) {
 
         const heading = document.createElement("h4");
         heading.textContent = contactData.fullName;
+        heading.style.display = "flex";
+        heading.style.alignItems = "center";
+        heading.style.justifyContent = "space-between";
+        heading.style.gap = "8px";
+
+        const unreadCount = Number(contactData.unreadCount || 0);
+
+        if (unreadCount > 0) {
+            const unreadBadge = document.createElement("span");
+            unreadBadge.className = "unread-badge";
+            unreadBadge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+            unreadBadge.setAttribute("aria-label", `${unreadCount} unread messages`);
+            unreadBadge.style.cssText = [
+                "display:inline-flex",
+                "align-items:center",
+                "justify-content:center",
+                "min-width:20px",
+                "height:20px",
+                "padding:0 6px",
+                "border-radius:999px",
+                "background:#e53950",
+                "color:#fff",
+                "font-size:11px",
+                "font-weight:700",
+                "line-height:1",
+                "flex-shrink:0"
+            ].join(";");
+
+            heading.appendChild(unreadBadge);
+        }
 
         const preview = document.createElement("small");
         preview.textContent = "Conversation";
@@ -220,20 +250,53 @@ async function loadRequests() {
     const data = await api(`/requests/${currentUser.id}`);
 
     let container = document.getElementById("incomingRequests");
+    let requestButton = document.getElementById("requestsToggle");
+    let requestBadge = document.getElementById("requestsBadge");
 
-    if (!container) {
+    if (!container || !requestButton || !requestBadge) {
+        const requestsControl = document.createElement("div");
+        requestsControl.className = "requests-control";
+
+        requestButton = document.createElement("button");
+        requestButton.id = "requestsToggle";
+        requestButton.className = "requests-toggle";
+        requestButton.type = "button";
+        requestButton.setAttribute("aria-label", "Show incoming requests");
+        requestButton.setAttribute("aria-expanded", "false");
+        requestButton.title = "Incoming requests";
+        requestButton.innerHTML = `
+            <span class="requests-icon" aria-hidden="true">✉</span>
+            <span class="requests-label">Requests</span>
+            <span id="requestsBadge" class="requests-badge" hidden>0</span>
+        `;
+
         container = document.createElement("div");
         container.id = "incomingRequests";
         container.className = "incoming-requests";
+        container.hidden = true;
 
+        requestsControl.append(requestButton, container);
         contactsContainer.parentElement.insertBefore(
-            container,
+            requestsControl,
             contactsContainer
         );
+
+        requestBadge = requestButton.querySelector("#requestsBadge");
+
+        requestButton.addEventListener("click", () => {
+            const isOpen = !container.classList.contains("is-open");
+            container.classList.toggle("is-open", isOpen);
+            container.hidden = !isOpen;
+            requestButton.setAttribute("aria-expanded", String(isOpen));
+        });
     }
 
     const requests = data.requests || [];
     const signature = JSON.stringify(requests);
+
+    requestBadge.textContent = String(requests.length);
+    requestBadge.hidden = requests.length === 0;
+    requestButton.classList.toggle("has-requests", requests.length > 0);
 
     if (signature === lastRequestsSignature) {
         return;
@@ -243,6 +306,10 @@ async function loadRequests() {
     container.innerHTML = "";
 
     if (!requests.length) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "no-requests";
+        emptyMessage.textContent = "You don't have any incoming requests.";
+        container.appendChild(emptyMessage);
         return;
     }
 
@@ -428,6 +495,10 @@ async function switchConversation(name) {
         "A little space for good conversations";
 
     await loadMessages(true);
+
+    // GET MESSAGES marks incoming messages as read on the server.
+    // Reload the contact list so this conversation's unread badge clears immediately.
+    await loadConversations(true);
 }
 
 // =====================================

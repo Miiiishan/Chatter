@@ -1,12 +1,4 @@
 
-// =============================================
-// CHATTER - MAIN.JS WITH PROFILE SYSTEM
-// =============================================
-
-// =============================================
-// USER SESSION
-// =============================================
-
 function getCurrentUser() {
     const savedUser =
         sessionStorage.getItem("chatterUser") ||
@@ -51,22 +43,26 @@ function getAvatarHTML(user, className = "") {
     return `<span class="${className}">${escapeHTML(initial)}</span>`;
 }
 
-// =============================================
-// THEME
-// =============================================
+
+// =====================================
+// THEME SETTINGS
+// =====================================
 
 const themeButton = document.getElementById("themeButton");
+const themes = ["light", "dark", "midnight"];
 
-const themes = ["dark", "light", "midnight"];
-
-let currentTheme = localStorage.getItem("chatterTheme") || "dark";
+let currentTheme = localStorage.getItem("chatterTheme") || "light";
 
 function applyTheme() {
     document.body.dataset.theme = currentTheme;
+    document.documentElement.dataset.theme = currentTheme;
+
+    document.body.classList.toggle("light-theme", currentTheme === "light");
+    document.body.classList.toggle("dark-theme", currentTheme === "dark");
 
     const labels = {
-        dark: "Dark",
         light: "Light",
+        dark: "Dark",
         midnight: "Midnight"
     };
 
@@ -81,11 +77,7 @@ function applyTheme() {
 if (themeButton) {
     themeButton.addEventListener("click", () => {
         const currentIndex = themes.indexOf(currentTheme);
-
-        currentTheme = themes[
-            (currentIndex + 1) % themes.length
-        ];
-
+        currentTheme = themes[(currentIndex + 1) % themes.length];
         applyTheme();
     });
 }

@@ -632,24 +632,33 @@ app.get("/api/conversations/:userId", async (req, res) => {
             return sendError(res, "Invalid user.", 400);
         }
 
-        const conversations = await query(
-            `SELECT
-                c.id AS conversationId,
-                u.id AS userId,
-                u.full_name AS fullName
-             FROM conversations c
-             INNER JOIN conversation_members mine
-                ON mine.conversation_id = c.id
-             INNER JOIN conversation_members other
-                ON other.conversation_id = c.id
-             INNER JOIN users u
-                ON u.id = other.user_id
-             WHERE mine.user_id = ?
-             AND other.user_id != ?
-             AND c.status = 'accepted'
-             ORDER BY c.id DESC`,
-            [userId, userId]
-        );
+
+const conversations = await query(
+    `SELECT
+        c.id AS conversationId,
+        u.id AS userId,
+        u.full_name AS fullName,
+        (
+            SELECT COUNT(*)
+            FROM messages m
+            WHERE m.conversation_id = c.id
+            AND m.sender_id != ?
+            AND m.read_at IS NULL
+        ) AS unreadCount
+     FROM conversations c
+     INNER JOIN conversation_members mine
+        ON mine.conversation_id = c.id
+     INNER JOIN conversation_members other
+        ON other.conversation_id = c.id
+     INNER JOIN users u
+        ON u.id = other.user_id
+     WHERE mine.user_id = ?
+     AND other.user_id != ?
+     AND c.status = 'accepted'
+     ORDER BY c.id DESC`,
+    [userId, userId, userId]
+);
+
 
         res.json({
             success: true,
